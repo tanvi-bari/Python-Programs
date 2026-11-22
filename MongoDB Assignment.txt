@@ -1,0 +1,87 @@
+A. Database and Collection Operations
+
+1. Write a command to create a database named college.
+A. use college
+
+2. Write a command to create a collection named students.
+A. db.createCollection("students")
+
+3. Write a command to display all collections in the current database.
+A. show collections
+
+4. Write a command to insert one student record into the students collection.
+A. db.students.insertOne({"name":"Anil Kumar","gender":"Male","age":25})
+
+5. Write a command to insert five student records at once.cms
+A. db.students.insertMany([
+ {rollno:1,name:"Amit",marks:85},
+ {rollno:2,name:"Priya",marks:90},
+ {rollno:3,name:"Rahul",marks:78},
+ {rollno:4,name:"Sneha",marks:88},
+ {rollno:5,name:"Neha",marks:92}])
+
+B. Read and Display Operations
+
+6. Write a query to display all student records.
+A. db.students.find()
+
+7. Write a query to display only the first five student records.
+A.  db.students.find().limit(5)
+
+8. Write a query to display students whose age is greater than 20.
+A.  db.styd_100.find({"age":{"$gt":20}})
+
+9. Write a query to display students whose marks are greater than 75.
+A. db.styd_100.find({marks:{$gt:75}})
+
+10. Write a query to display students who belong to the Computer department.
+A.  db.styd_100.find({department:"Computer Science"})
+
+11. Write a query to display students who live in Pune.
+A.  db.styd_100.find({city:"Pune"})
+
+12. Write a query to display only the name and marks fields of all students.
+A.  db.styd_100.find({},{name: 1,marks: 1,_id: 0})
+
+13. Write a query to display students whose gender is Female.
+A. db.styd_100.find({gender:"Female"})
+
+14. Write a query to display students whose fees are less than 50000.
+A.  db.styd_100.find({fees:{$lt:50000}})
+
+15. Write a query to display students whose isActive field is true.
+A.  db.styd_100.find({isActive:true})
+
+C. Filtering and Sorting Operations
+
+16. Write a query to display students whose marks are between 60 and 90.
+A. db.styd_100.find({marks:{$gte:60,$lte:90}})
+
+17. Write a query to display students who belong to either the Computer or IT department.
+A. db.styd_100.find({department:{$in:['Computer Science','IT']}})
+
+18. Write a query to display students whose age is not equal to 20.
+A. db.styd_100.find({age:{$ne:20}})
+
+19. Write a query to sort students by marks in ascending order.
+A. db.styd_100.find().sort({marks:1})
+
+20. Write a query to sort students by marks in descending order.
+A. db.styd_100.find().sort({marks:-1})
+
+D. Update and Delete Operations
+
+21. Write a query to update the marks of a student whose name is Rahul to 85.
+A. db.styd_100.updateOne({name:"rahul"},{$set:{marks:85}})
+
+22. Write a query to increase the fees of a student named Amit by 5000.
+A.  db.styd_100.updateOne({name:"Amit"},{$inc:{fees:5000}})
+
+23. Write a query to add a new field named email to a student document.
+A.  db.styd_100.updateOne({name:"Rahul"},{$set:{email:"rahul@gmail.com"}})
+
+24. Write a query to delete one student whose name is Rohit.
+A. db.students.deleteOne({name:"Rohit"})
+
+25. Write a query to delete all student records whose marks are less than 35.
+A. db.students.deleteMany({marks:{$lt:35}})
